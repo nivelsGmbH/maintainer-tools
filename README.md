@@ -9,9 +9,13 @@
     $ cd maintainer-tools
     $ virtualenv env
     $ . env/bin/activate
-    $ python setup.py install
+    $ pip install -e .
 
-Alternatively if using pipx.
+Alternatively, you can install directly from PyPI:
+
+    $ pip install git+https://github.com/OCA/maintainer-tools 
+
+Or if using pipx:
 
     $ pipx install oca-maintainers-tools@git+https://github.com/OCA/maintainer-tools.git
 
@@ -22,14 +26,19 @@ They are used by OCA maintainers to address common operations across all repos.
 
 **Prerequisite**
 
-Get a token from Github.
+Github authentication uses a token, that must be previously created on Github, at
+[Settings > Developer settings > Personal access tokens](https://github.com/settings/tokens).
 
-    $ oca-github-login USERNAME
 
+Set and store the token to be used for Github auth using:
 
-NOTE: you may have to delete the existing one from
-"Account settings -> Developer Settings -> Personal Access Tokens".
+    $ oca-github-login
 
+Alternatively, the token can be set on the GITHUB_TOKEN environment variable.
+
+As a third alternative, if you have the [gh](https://cli.github.com/) client installed
+and have authenticated with `gh auth login`, maintainer tools will attempt to obtain the
+token from it using `gh auth token`.
 
 ### Sync team users from community.odoo.com to GitHub teams
 
@@ -89,6 +98,8 @@ will create two remotes, in addition to the default `origin`, called
 OCA projects. It does not matter whether the forks exist on github or not, and
 you can create them later.
 
+TIP to update branch in shell at once: `ls | xargs -I % git -C % pull origin branch_number`
+
 
 ## Quality tools
 
@@ -100,7 +111,7 @@ You can leverage them to give more quality to your modules and to respect OCA gu
 
 To provide high quality README for our modules we generate them automatically.
 The sections of the final README are organized in fragments.
-They must be put inside a `readme` folder respecting [this structure|./readme].
+They must be put inside a `readme` folder respecting [this structure](./template/module/readme).
 
 eg.
 To generate the final README for the module `auth_keycloak`:
@@ -139,7 +150,7 @@ A custom icon can be added using the `--src-icon` argument:
 ## Developers
 
 As a developer, you want to launch the scripts without installing the
-egg.
+package in your system.
 
     $ git clone git@github.com:OCA/maintainer-tools.git
     $ cd maintainer-tools
@@ -153,9 +164,9 @@ egg.
     $ tox -e py27  # python 2.7
     $ tox -- -k readme -v  # run tests containing 'readme' in their name, verbose
 
-**Get a token from Github**
+**Set the client token to use for Github* authentication*
 
-    $ python -m tools.github_login USERNAME
+    $ python -m tools.github_login
 
 **Run a script**
 

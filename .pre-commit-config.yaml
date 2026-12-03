@@ -2,8 +2,9 @@ exclude: |
   (?x)
   ^template/
 repos:
-  - repo: https://github.com/PyCQA/flake8
-    rev: 3.9.2
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.7.0
     hooks:
-      - id: flake8
-        name: flake8
+      - id: ruff
+        args: [--fix]
+      - id: ruff-format
